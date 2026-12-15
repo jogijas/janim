@@ -4,7 +4,7 @@ License: Mozilla Public License, v. 2.0 (MPL-2.0)
 
 **janim** is a browser-based SVG keyframe animator built with Vite and vanilla JavaScript. Edit inline SVG markup, bind variables and arithmetic expressions to keyframe tracks, preview at up to 60+ FPS, and export frames or H.264 MP4 videos directly in the browser.
 
-Live Demo: thinknucleus.com/janim
+[Live Demo:](thinknucleus.com/janim)
 
 ## Features
 
