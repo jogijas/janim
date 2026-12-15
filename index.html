@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Janim — SVG Keyframe Animator</title>
+</head>
+<body>
+  <header>
+    <span class="brand">Janim</span>
+    <button id="btnOpenProj">Open Project</button>
+    <button id="btnSaveProj">Save Project</button>
+    <button id="btnImportSvg">Import .svg</button>
+    <div class="sep"></div>
+    <button id="btnInsertImg">Insert Image...</button>
+    <label class="color-label">
+      Color: <input type="color" id="colorPicker" value="#3498db" />
+    </label>
+    <button id="btnInsertColor">Insert Color</button>
+    <div class="sep"></div>
+    <button id="btnPrefs">Preferences...</button>
+  </header>
+
+  <div class="workspace">
+    <div class="left-panel">
+      <div class="table-wrap">
+        <table id="kfTable">
+          <thead>
+            <tr>
+              <th>Var</th>
+              <th>Start</th>
+              <th>End</th>
+              <th>Start F</th>
+              <th>End F</th>
+              <th>Easing</th>
+            </tr>
+          </thead>
+          <tbody id="kfBody"></tbody>
+        </table>
+      </div>
+
+      <div class="btn-row">
+        <button id="btnAddVar">+ Var</button>
+        <button id="btnChainVar">+ Chain</button>
+        <button id="btnDelVar" class="danger">- Var</button>
+        <button id="btnSaveSvg">Save .svg</button>
+      </div>
+
+      <div class="btn-row">
+        <button id="btnSavePng">Save .png</button>
+        <button id="btnSaveAvif">Save .avif</button>
+        <button id="btnExportMp4" class="primary">Export .mp4</button>
+      </div>
+
+      <div class="status-bar">
+        <span id="statusText">Status: Valid SVG</span>
+        <span id="resStatus">1920×1080 @ 60fps</span>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="canvas-area">
+        <div id="svgStage"></div>
+      </div>
+
+      <div class="timeline">
+        <button id="btnPlay" class="primary" style="min-width:74px;">Play</button>
+        <button id="btnStop" class="danger">Stop</button>
+        <input type="range" id="frameSlider" min="0" max="120" value="0" />
+        <span id="frameLabel">Frame: 0 / 120</span>
+      </div>
+
+      <div class="editor-area">
+        <textarea id="svgEditor" spellcheck="false"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="fileOpenProj" accept=".json,application/json" hidden />
+  <input type="file" id="fileImportSvg" accept=".svg,image/svg+xml" hidden />
+  <input type="file" id="fileInsertImg" accept="image/*" hidden />
+  <footer class="app-footer">
+  <span>
+    &copy; 2026 - present J.S.Jasrotia &middot; Licensed under
+    <a href="https://www.mozilla.org/en-US/MPL/2.0/" target="_blank" rel="noopener noreferrer">
+      MPL-2.0
+    </a>
+  </span>
+  <span aria-hidden="true">&middot;</span>
+  <a href="./THIRD_PARTY_NOTICES.txt" target="_blank" rel="noopener noreferrer">
+    Third-Party Notices
+  </a>
+</footer>
+
+
+
+
+  <dialog id="prefsDialog">
+    <h3>Preferences</h3>
+    <div class="form-grid">
+      <label for="prefFps">Frame Rate (FPS):</label>
+      <input type="number" id="prefFps" min="1" max="240" value="60" />
+
+      <label for="prefScale">Video Size (% SVG):</label>
+      <input type="number" id="prefScale" min="10" max="400" step="25" value="100" />
+
+      <label for="prefQuality">Video Bitrate (Mbps):</label>
+      <input type="number" id="prefQuality" min="1" max="50" value="8" />
+    </div>
+    <div class="dialog-actions">
+      <button id="btnPrefsCancel">Cancel</button>
+      <button id="btnPrefsOk" class="primary">Save</button>
+    </div>
+  </dialog>
+
+  <dialog id="exportDialog">
+    <h3>Exporting MP4 Video...</h3>
+    <p id="exportStatus">Initializing encoder...</p>
+    <progress id="exportProgress" value="0" max="100"></progress>
+    <div class="dialog-actions">
+      <button id="btnCancelExport" class="danger">Cancel</button>
+    </div>
+  </dialog>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+mediabunny
+License: Mozilla Public License 2.0 (MPL-2.0)
+Source: https://github.com/Vanilagy/mediabunny
+License text: https://www.mozilla.org/en-US/MPL/2.0/

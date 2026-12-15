@@ -1,0 +1,19 @@
+{
+  "name": "janim",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "author": "J.S.Jasrotia",
+  "license": "MPL-2.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  },
+  "dependencies": {
+    "mediabunny": "^1.66.7"
+  }
+}
